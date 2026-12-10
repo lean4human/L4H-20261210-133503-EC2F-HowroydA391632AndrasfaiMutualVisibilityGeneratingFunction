@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 0 the modulus is two and gives the graph at original index n = 1.",
+      "clause": "graph-index-and-vertices",
+      "conclusion": "The target uses one specified labelled host for every admissible index in the OEIS sequence.",
+      "definitions": "The equality 3n − 1 = 3m + 2 identifies the cyclic vertex groups with their individual residue labels intact.",
+      "dependencies": "OEIS %N names the Andrásfai graph and %O gives index one. The archive lines 19–23 and 42–45 identify the cyclic model.",
+      "hypotheses": "The lower bound is built into m + 1 and the modulus is positive for every natural number m.",
+      "nonvacuity": "Each modulus is at least two, so the vertex carrier is finite and contains its two residue labels 0 and 1.",
+      "quantifiers": "The original index ranges over all integers n ≥ 1, in bijection with the Lean parameter m : ℕ by n = m + 1.",
+      "scope_and_credit": "The cyclic model describes the graph family in Howroyd’s conjecture. The graph description supplies the sequence domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the progression contains the residue one and the resulting graph has its single undirected edge.",
+      "clause": "adjacency",
+      "conclusion": "The edge criterion includes exactly the specified connections. Zero is excluded and reversal preserves the edge condition.",
+      "definitions": "In the canonical range from 0 to 3n − 2, residue one modulo three is precisely the indicated arithmetic progression.",
+      "dependencies": "The Lean host definition uses ZMod.val and SimpleGraph. The manuscript specifies the canonical representative and connection progression.",
+      "hypotheses": "The difference is taken in the cyclic group and then represented as a natural number via ZMod.val.",
+      "nonvacuity": "The residue one occurs in every carrier and connects successive labels, making every host connected.",
+      "quantifiers": "For each admissible index the edge predicate is defined on every pair of vertices in the labelled cyclic carrier.",
+      "scope_and_credit": "The archive lines 21–23 and 42–44 give the labelled Andrásfai model used to interpret the graph named in OEIS %N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sets and singletons have no distinct selected pair. A selected adjacent pair admits its edge as a shortest path.",
+      "clause": "mutual-visibility",
+      "conclusion": "A shortest path with internal vertices outside S gives a walk witness, and a walk witness of that length gives the required shortest path.",
+      "definitions": "A walk of minimum length has no repeated vertex, so restricting selected support to the endpoints captures internal avoidance on a shortest path.",
+      "dependencies": "The archive lines 23–26 specify the pairwise existential host-path condition. Target uses SimpleGraph.Walk, dist and support.",
+      "hypotheses": "Length is compared to the distance in the host H. The subset S controls selected vertices and the walk is typed in H.",
+      "nonvacuity": "For every host, both the empty set and the singletons satisfy the visibility predicate and contribute to the count.",
+      "quantifiers": "For every ordered pair of distinct members of S, the target allows an existential walk witness chosen for that pair.",
+      "scope_and_credit": "The predicate formalizes the mutual-visibility terminology in OEIS %N as documented in the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the empty set, two singletons and the full pair are visible, giving the OEIS first term four.",
+      "clause": "labelled-subset-count",
+      "conclusion": "The resulting natural number is a(n) at n = m + 1 with each qualifying labelled subset counted once.",
+      "definitions": "A finite subset of a finite cyclic carrier is represented by a Finset and each qualifying Finset determines one subtype element.",
+      "dependencies": "The count depends on the same labelled carrier and the same A391632.Visible predicate used in the preceding clauses.",
+      "hypotheses": "The positivity of the modulus gives finitely many vertex labels and finitely many subsets, as required for the finite cardinal count.",
+      "nonvacuity": "The empty set supplies a subtype element for every m, and the two-vertex case confirms the first counted coefficient.",
+      "quantifiers": "For each natural parameter m the count ranges over every finite subset of the labelled vertices satisfying the same visibility test.",
+      "scope_and_credit": "The first data term is in OEIS %S. The archive lines 25–27 define the count and preserve each vertex label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is the original n = 1 term and equals four. The degree-zero term of the whole series is zero.",
+      "clause": "formal-series-and-offset",
+      "conclusion": "The degree-zero coefficient vanishes and the positive-degree coefficients are the original sequence. The denominator is a unit in the same ring.",
+      "definitions": "PowerSeries.mk stores the rational cast of count m at degree m, and multiplication by X shifts it to degree m + 1.",
+      "dependencies": "OEIS %O fixes index one. PowerSeries.mk, multiplication by X and the coefficient ring ℚ express the archived series convention.",
+      "hypotheses": "All calculations occur in the ring of rational formal series. The denominator polynomial has constant coefficient one.",
+      "nonvacuity": "The first graph term is present and the unit denominator makes the right side defined as a formal series.",
+      "quantifiers": "The series packages the count at every original index n ≥ 1 as its degree-n coefficient, with a separate degree-zero coefficient.",
+      "scope_and_credit": "The archive lines 27–38 explain the formal-series interpretation and the index origin used for Howroyd’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator factor X makes the right side vanish at degree zero. At degree one its coefficient is 4 as in OEIS %S.",
+      "clause": "rational-generating-function",
+      "conclusion": "The positive equality has numerator inner coefficients 4, −19, 33, −40, 8 and denominator coefficients 1, −10, 29, −32, 8 in ascending degree.",
+      "definitions": "The displayed quotient is represented by the identical numerator times the formal inverse of the identical denominator.",
+      "dependencies": "The left side uses the series in the preceding clause, and the right side matches the first %F line of revision 35.",
+      "hypotheses": "The denominator has constant coefficient one, which guarantees its multiplicative inverse in rational formal power series.",
+      "nonvacuity": "Both sides are specified formal series. Equality asserts an exact coefficient identity in every degree.",
+      "quantifiers": "Equality in PowerSeries ℚ compares the coefficients in every degree and therefore includes the full sequence for all n ≥ 1.",
+      "scope_and_credit": "Howroyd posed the displayed identity on 12 January 2026. Jovovic later reported a trace count, and TrureTuring registered the full Lean theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47ff18bc577541adcaabf114d4070e4a5216e93e3f503637fe9e58058c28d3f5",
+  "repository": "lean4human/L4H-20261210-133503-EC2F-HowroydA391632AndrasfaiMutualVisibilityGeneratingFunction",
+  "reviewer_operation": "site-review-hiGYgOwFsS7643-bcXkJnelPNCnzFOZmtr7ZFGT9yVY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry gives the counted graph family in %N, the first term 4 in %S, the initial original index 1 in %O, and Howroyd’s exact numerator and denominator in the first %F entry. The fixed TrureTuring archive spells out the labelled cyclic graph, the existential shortest-path condition for each distinct selected pair, the inclusion of empty sets and singletons, and the formal-series reading. The six clauses cover the carrier, adjacency, visibility, cardinal count, coefficient shift and complete equality. Jovovic’s subsequent %F lines report a trace formula and its implication, separate from the original dated statement.",
+  "source_digest": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98",
+  "target_id": "proposition"
+}

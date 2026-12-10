@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $G_n$ be the Andrásfai graph on the labelled vertex set $\\mathbb{Z}/(3n-1)\\mathbb{Z}$.",
+      "id": "graph-index-and-vertices",
+      "lean_fragment": "/-- Original graph index n = m + 1. -/\nabbrev A391632.Vertex (m : ℕ) := ZMod (3 * m + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $u,v$ are adjacent if the representative of $v-u$ in $\\{0,\\ldots,3n-2\\}$ lies in $\\{1,4,\\ldots,3n-2\\}$.",
+      "id": "adjacency",
+      "lean_fragment": "def A391632.host (m : ℕ) : SimpleGraph (A391632.Vertex m) where\n  Adj u v := (v - u).val % 3 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S$ of the vertices is mutual-visible if, for every pair of distinct vertices $u,v\\in S$, there exists a shortest $u$–$v$ path in $G_n$ whose internal vertices lie outside $S$.",
+      "id": "mutual-visibility",
+      "lean_fragment": "  ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of all such labelled subsets, including the empty set and singletons.",
+      "id": "labelled-subset-count",
+      "lean_fragment": "noncomputable def A391632.count (m : ℕ) : ℕ :=\n  Nat.card {S : Finset (A391632.Vertex m) // A391632.Visible (A391632.host m) S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series belongs to $\\mathbb{Q}[[x]]$ and starts at degree one. The denominator has constant coefficient one, so its formal inverse exists.",
+      "id": "formal-series-and-offset",
+      "lean_fragment": "noncomputable def A391632.generatingSeries : PowerSeries ℚ :=\n  X * PowerSeries.mk (fun m => (A391632.count m : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(4-19x+33x^2-40x^3+8x^4)}{1-10x+29x^2-32x^3+8x^4}.$$",
+      "id": "rational-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  A391632.generatingSeries =\n    (X * (4 - 19 * X + 33 * X^2 - 40 * X^3 + 8 * X^4)) *\n      (1 - 10 * X + 29 * X^2 - 32 * X^3 + 8 * X^4)⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55f2cb6490f8c8b9a082aef835546e99a041f048",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete rational formal-power-series identity using the count of actual subsets with the shortest-path condition in the host graph.",
+      "credit": "Andrew Howroyd posed the identity in OEIS A391632 on 12 January 2026. Eric W. Weisstein created the sequence entry. Vladeta Jovovic reported a trace formula and the generating-function implication on 29 October 2026. TrureTuring supplied the registered Lean theorem.",
+      "motivation": "The exact ordinary generating function determines the number of labelled mutual-visibility subsets in every Andrásfai graph, starting with the two-vertex graph.",
+      "statement": "For each integer $n\\ge 1$, let $G_n$ be the Andrásfai graph on the labelled vertex set $\\mathbb{Z}/(3n-1)\\mathbb{Z}$. Distinct vertices $u,v$ are adjacent if the representative of $v-u$ in $\\{0,\\ldots,3n-2\\}$ lies in $\\{1,4,\\ldots,3n-2\\}$. A subset $S$ of the vertices is mutual-visible if, for every pair of distinct vertices $u,v\\in S$, there exists a shortest $u$–$v$ path in $G_n$ whose internal vertices lie outside $S$. Let $a(n)$ be the number of all such labelled subsets, including the empty set and singletons.\n\nThe conjectured ordinary generating function is\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(4-19x+33x^2-40x^3+8x^4)}{1-10x+29x^2-32x^3+8x^4}.$$",
+      "title": "Howroyd’s OEIS A391632 conjecture on Andrásfai mutual-visibility sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标以宿主图中的最短路径定义互可见性，对实际带标号子集计数，并陈述有理形式幂级数的完整恒等式。",
+      "credit": "Andrew Howroyd 于 2026 年 1 月 12 日在 Eric W. Weisstein 创建的 OEIS A391632 条目中提出该猜想。Vladeta Jovovic 于同年 10 月 29 日报告迹计数公式及其生成函数推论。TrureTuring 提供已登记的 Lean 定理。",
+      "motivation": "精确的普通生成函数决定整个 Andrásfai 图族的带标号互可见子集数量，首项对应二顶点图。",
+      "statement": "对每个整数 $n\\ge 1$，令 $G_n$ 为顶点集为 $\\mathbb{Z}/(3n-1)\\mathbb{Z}$ 的带标号 Andrásfai 图。若 $v-u$ 在 $\\{0,\\ldots,3n-2\\}$ 中的代表元属于 $\\{1,4,\\ldots,3n-2\\}$，则不同顶点 $u,v$ 相邻。若对顶点子集 $S$ 中任意两个不同顶点 $u,v\\in S$，都存在一条 $G_n$ 中从 $u$ 到 $v$ 的最短路径，其内部顶点全在 $S$ 外，则称 $S$ 为互可见集。令 $a(n)$ 为所有这类带标号顶点子集的数量，包括空集及单点集。\n\n猜想其普通生成函数满足\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(4-19x+33x^2-40x^3+8x^4)}{1-10x+29x^2-32x^3+8x^4}.$$",
+      "title": "Howroyd 的 OEIS A391632 猜想：Andrásfai 图互可见集的生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133503-EC2F-HowroydA391632AndrasfaiMutualVisibilityGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the host is a two-vertex edge with four qualifying subsets. The shift makes the constant coefficient zero and puts four at degree one.",
+    "correspondence": {
+      "conclusion": "The proposition equates the ordinary generating series of all the original subset counts with the exact displayed rational formal series.",
+      "correspondence": "Substitution n = m + 1 identifies the graph parameter and X times PowerSeries.mk places the count at the original series degree. The unit denominator is expressed using formal inversion.",
+      "definitions": "The cyclic carrier and connection set in the fixed archive define the labelled Andrásfai graph. Mutual visibility requires an existential shortest host path avoiding all selected internal vertices for each distinct selected pair.",
+      "hypotheses": "The original graph index is a positive integer, and each subset retains the original vertex labels. The formal series is over the rationals and its right-hand denominator has constant coefficient one.",
+      "reviewer": "site-review-hiGYgOwFsS7643-bcXkJnelPNCnzFOZmtr7ZFGT9yVY",
+      "scope": "The identity covers every count starting at n = 1, including the empty set and singletons in each host. Howroyd proposed the equality, Jovovic later reported the trace implication, and the fixed TrureTuring declaration proves the identity.",
+      "source_statement": "OEIS A391632 revision 35 names the sequence in %N, starts it at index one in %O, and retains the complete equality in Howroyd’s first %F entry dated 12 January 2026."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the carrier, host, visibility, count and series directly. The prepared proof imports the fixed TrureTuring declaration for exactly this equality.",
+    "domains": "Vertices are residues modulo 3n − 1, selected sets are finite labelled subsets, counts are natural numbers, and the equality is in rational formal power series.",
+    "nonvacuity": "Every host contains the residue labels zero and one, and empty sets and singletons satisfy the visibility condition. The formal inverse exists by the denominator’s unit constant coefficient.",
+    "preparer": "site-publication-55f2cb6490f8c8b9a082aef835546e99a041f048",
+    "reviewer": "site-review-hiGYgOwFsS7643-bcXkJnelPNCnzFOZmtr7ZFGT9yVY",
+    "source_sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98",
+    "target_digest": "e648996f79af2df048cd6056359c4807439b103a65c05fc035e53dd7e6176558"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Howroyd"
+    ],
+    "locator": "OEIS A391632, revision #35 (30 October 2026), Name (%N), Offset (%O: 1,1), and the first Formula (%F) entry, credited to Andrew Howroyd on 12 January 2026.",
+    "path": "README.md",
+    "prior_credit": "Andrew Howroyd posed the generating-function conjecture on 12 January 2026 in the OEIS entry created by Eric W. Weisstein. Vladeta Jovovic’s 29 October 2026 addition to the entry reports an eight-state transfer-matrix trace formula for n ≥ 2 and states that the conjectured generating function follows with a(1)=4. That addition states the counting formula without its derivation. The TrureTuring theorem D5.S3.Combinatorics.Graph.MutualVisibility.AndrasfaiActual.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the complete identity for the original labelled subsets, including n=1.",
+    "revision": "55f2cb6490f8c8b9a082aef835546e99a041f048",
+    "sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98"
+  },
+  "source_digest": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98",
+  "sources": {
+    "README.md": {
+      "sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph PowerSeries\n\n/-- Original graph index n = m + 1. -/\nabbrev A391632.Vertex (m : ℕ) := ZMod (3 * m + 2)\n\nprivate instance a391632ModulusNeZero (m : ℕ) : NeZero (3 * m + 2) := ⟨by omega⟩\n\n/-- The Cayley graph with connection representatives 1, 4, ..., 3m+1. -/\ndef A391632.host (m : ℕ) : SimpleGraph (A391632.Vertex m) where\n  Adj u v := (v - u).val % 3 = 1\n  symm := ⟨by\n    intro u v h\n    have hn : v - u ≠ 0 := by intro hz; simp [hz] at h\n    have hb := ZMod.val_lt (v - u)\n    have hp := (ZMod.val_pos).mpr hn\n    rw [show u - v = -(v - u) by ring, ZMod.neg_val, ite_eq_right hn]\n    omega⟩\n  loopless := ⟨by intro u h; simp at h⟩\n\n/-- Every distinct selected pair admits a shortest walk in the original\ngraph whose selected vertices are just its two endpoints. -/\ndef A391632.Visible {V : Type*} [DecidableEq V]\n    (H : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v\n\n/-- Cardinality of all labelled mutual-visibility subsets. -/\nnoncomputable def A391632.count (m : ℕ) : ℕ :=\n  Nat.card {S : Finset (A391632.Vertex m) // A391632.Visible (A391632.host m) S}\n\n/-- Coefficient n for n ≥ 1 counts subsets of the original nth graph. -/\nnoncomputable def A391632.generatingSeries : PowerSeries ℚ :=\n  X * PowerSeries.mk (fun m => (A391632.count m : ℚ))\n\n/-- Howroyd's conjectured ordinary generating function in OEIS A391632. -/\ndef wishpool_target_prop : Prop :=\n  A391632.generatingSeries =\n    (X * (4 - 19 * X + 33 * X^2 - 40 * X^3 + 8 * X^4)) *\n      (1 - 10 * X + 29 * X^2 - 32 * X^3 + 8 * X^4)⁻¹\n",
+    "state": "preparing",
+    "target_digest": "e648996f79af2df048cd6056359c4807439b103a65c05fc035e53dd7e6176558"
+  },
+  "target_id": "proposition"
+}
