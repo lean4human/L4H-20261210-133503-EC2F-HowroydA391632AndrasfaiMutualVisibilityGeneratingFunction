@@ -24,6 +24,30 @@
           "value": "该恒等式给出整个 Andrásfai 图族互可见集数量的精确有理生成函数，并包含首项系数。由此可以确定全部计数及高阶系数的线性递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the host is a two-vertex edge with four qualifying subsets. The shift makes the constant coefficient zero and puts four at degree one.",
+        "correspondence": {
+          "conclusion": "The proposition equates the ordinary generating series of all the original subset counts with the exact displayed rational formal series.",
+          "correspondence": "Substitution n = m + 1 identifies the graph parameter and X times PowerSeries.mk places the count at the original series degree. The unit denominator is expressed using formal inversion.",
+          "definitions": "The cyclic carrier and connection set in the fixed archive define the labelled Andrásfai graph. Mutual visibility requires an existential shortest host path avoiding all selected internal vertices for each distinct selected pair.",
+          "hypotheses": "The original graph index is a positive integer, and each subset retains the original vertex labels. The formal series is over the rationals and its right-hand denominator has constant coefficient one.",
+          "reviewer": "site-review-hiGYgOwFsS7643-bcXkJnelPNCnzFOZmtr7ZFGT9yVY",
+          "scope": "The identity covers every count starting at n = 1, including the empty set and singletons in each host. Howroyd proposed the equality, Jovovic later reported the trace implication, and the fixed TrureTuring declaration proves the identity.",
+          "source_statement": "OEIS A391632 revision 35 names the sequence in %N, starts it at index one in %O, and retains the complete equality in Howroyd’s first %F entry dated 12 January 2026."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the carrier, host, visibility, count and series directly. The prepared proof imports the fixed TrureTuring declaration for exactly this equality.",
+        "domains": "Vertices are residues modulo 3n − 1, selected sets are finite labelled subsets, counts are natural numbers, and the equality is in rational formal power series.",
+        "evidence": {
+          "audit_sha256": "29e2fa5d00f877cca30fcbb895e73aaaad5f2546f105e49b4fb8a590f82d3a83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47ff18bc577541adcaabf114d4070e4a5216e93e3f503637fe9e58058c28d3f5"
+        },
+        "nonvacuity": "Every host contains the residue labels zero and one, and empty sets and singletons satisfy the visibility condition. The formal inverse exists by the denominator’s unit constant coefficient.",
+        "preparer": "site-publication-55f2cb6490f8c8b9a082aef835546e99a041f048",
+        "reviewer": "site-review-hiGYgOwFsS7643-bcXkJnelPNCnzFOZmtr7ZFGT9yVY",
+        "source_sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98",
+        "target_digest": "e648996f79af2df048cd6056359c4807439b103a65c05fc035e53dd7e6176558"
+      },
       "source": {
         "authors": [
           "Andrew Howroyd"
@@ -34,7 +58,7 @@
         "revision": "55f2cb6490f8c8b9a082aef835546e99a041f048",
         "sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e648996f79af2df048cd6056359c4807439b103a65c05fc035e53dd7e6176558"
     }
   }
