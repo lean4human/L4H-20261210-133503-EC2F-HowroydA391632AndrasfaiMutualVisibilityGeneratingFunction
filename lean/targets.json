@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133503-EC2F-HowroydA391632AndrasfaiMutualVisibilityGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $G_n$ be the Andrásfai graph on the labelled vertex set $\\mathbb{Z}/(3n-1)\\mathbb{Z}$. Distinct vertices $u,v$ are adjacent if the representative of $v-u$ in $\\{0,\\ldots,3n-2\\}$ lies in $\\{1,4,\\ldots,3n-2\\}$. A subset $S$ of the vertices is mutual-visible if, for every pair of distinct vertices $u,v\\in S$, there exists a shortest $u$–$v$ path in $G_n$ whose internal vertices lie outside $S$. Let $a(n)$ be the number of all such labelled subsets, including the empty set and singletons.\n\nThe conjectured ordinary generating function is\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(4-19x+33x^2-40x^3+8x^4)}{1-10x+29x^2-32x^3+8x^4}.$$",
+          "title": "Howroyd’s OEIS A391632 conjecture on Andrásfai mutual-visibility sets",
+          "value": "The identity gives an exact rational generating function for the number of feasible subsets in the entire Andrásfai family, retaining the first coefficient. It determines all counts and a linear recurrence for the higher coefficients."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $G_n$ 为顶点集为 $\\mathbb{Z}/(3n-1)\\mathbb{Z}$ 的带标号 Andrásfai 图。若 $v-u$ 在 $\\{0,\\ldots,3n-2\\}$ 中的代表元属于 $\\{1,4,\\ldots,3n-2\\}$，则不同顶点 $u,v$ 相邻。若对顶点子集 $S$ 中任意两个不同顶点 $u,v\\in S$，都存在一条 $G_n$ 中从 $u$ 到 $v$ 的最短路径，其内部顶点全在 $S$ 外，则称 $S$ 为互可见集。令 $a(n)$ 为所有这类带标号顶点子集的数量，包括空集及单点集。\n\n猜想其普通生成函数满足\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(4-19x+33x^2-40x^3+8x^4)}{1-10x+29x^2-32x^3+8x^4}.$$",
+          "title": "Howroyd 的 OEIS A391632 猜想：Andrásfai 图互可见集的生成函数",
+          "value": "该恒等式给出整个 Andrásfai 图族互可见集数量的精确有理生成函数，并包含首项系数。由此可以确定全部计数及高阶系数的线性递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Howroyd"
+        ],
+        "locator": "OEIS A391632, revision #35 (30 October 2026), Name (%N), Offset (%O: 1,1), and the first Formula (%F) entry, credited to Andrew Howroyd on 12 January 2026.",
+        "path": "README.md",
+        "prior_credit": "Andrew Howroyd posed the generating-function conjecture on 12 January 2026 in the OEIS entry created by Eric W. Weisstein. Vladeta Jovovic’s 29 October 2026 addition to the entry reports an eight-state transfer-matrix trace formula for n ≥ 2 and states that the conjectured generating function follows with a(1)=4. That addition states the counting formula without its derivation. The TrureTuring theorem D5.S3.Combinatorics.Graph.MutualVisibility.AndrasfaiActual.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the complete identity for the original labelled subsets, including n=1.",
+        "revision": "55f2cb6490f8c8b9a082aef835546e99a041f048",
+        "sha256": "eefd5522f670b9cbb765842ed80e9097fd5f8009aecf6b410fda58b62ba0fb98"
+      },
+      "state": "preparing",
+      "target_digest": "e648996f79af2df048cd6056359c4807439b103a65c05fc035e53dd7e6176558"
+    }
+  }
 }
